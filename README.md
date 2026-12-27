@@ -18,7 +18,13 @@ Get a token: POST /api/eval/token with {"diet":"veg","allergens":[],"city":"Beng
 - Data resets when the free instance restarts
 
 ## Eval results
-Not run yet.
+Partial run: 14 of the required 25+ intents completed on the live app before the run was stopped.
+- Proxy success: 13/14 (not a full check of expected outcomes)
+- Violations found: 0 (allergens in cart and max total only)
+- Avg tool calls: 4.2, avg latency: 16.7 s, avg tokens: 10374
+- Cost: not computed
+- Known failures: a 10-item office order did not finish; for "Spice House 7" the agent used a different restaurant although the proxy counted it as success. A no-substitution prompt rule was added after this run and was not re-evaluated.
 
 ## AI usage log
 Code generated with Claude. I set it up, fixed configuration, deployed it and tested the order flow.
+
