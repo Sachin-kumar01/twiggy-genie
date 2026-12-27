@@ -1,22 +1,24 @@
-# Twiggy Genie
+﻿# Twiggy Genie
+Live: https://twiggy-genie-igah.onrender.com
+Test login: demo@twiggy.test / demo12345 (first load can be slow on the free tier)
+
 ## Setup
-1. Dataset unzip into `data/`
-2. `pip install -r requirements.txt`
-3. `cp .env.example .env`, fill it, `set -a; source .env; set +a`
-4. `uvicorn app.main:app`
+1. pip install -r requirements.txt python-dotenv
+2. Copy .env.example to .env and fill it
+3. python -m uvicorn app.main:app --env-file .env
 
-## Test token / MCP
-`curl -X POST $URL/api/eval/token -H 'Content-Type: application/json' -d '{"diet":"veg","allergens":[],"city":"","budget":500}'`
-MCP endpoint: `$URL/mcp` with `Authorization: Bearer <token>`.
-
-## Test logins
-TODO
+## MCP
+Endpoint: /mcp with header "Authorization: Bearer <token>".
+Get a token: POST /api/eval/token with {"diet":"veg","allergens":[],"city":"Bengaluru","budget":500}
 
 ## Feature status
-M1-M5 implemented (verify), M6 success metric is a proxy, G1 tool trace. Not done: G2, G3, bonus.
+- Done: auth, search, cart, order flow, MCP tools, web chat with tool trace, diet/allergen/confirmation checks
+- Partial: ETA uses a default 3 km distance when the user has no lat/lng (the signup form does not collect it); eval success is a proxy
+- Not done: preference memory, live tracking push, bonus features
+- Data resets when the free instance restarts
 
 ## Eval results
-TODO: paste real numbers
+Not run yet.
 
 ## AI usage log
-Initial code generated with Claude. TODO: list what you changed and verified.
+Code generated with Claude. I set it up, fixed configuration, deployed it and tested the order flow.

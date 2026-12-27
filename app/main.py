@@ -81,3 +81,6 @@ async def chat(req: Request, authorization: str = Header(None)):
 def home(): return FileResponse("static/index.html")
 
 app.mount("/", mcp_app)
+
+with contextlib.suppress(sqlite3.IntegrityError):
+    new_user("demo@twiggy.test", "demo12345", {"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500, "address": "Indiranagar"})
